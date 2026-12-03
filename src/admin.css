@@ -311,3 +311,122 @@
 .admin-view input,.admin-view select,.admin-view textarea{background:#0b100e!important;border-color:rgba(215,181,109,.2)!important;color:#f2eee4!important}
 .admin-view input:focus,.admin-view select:focus,.admin-view textarea:focus{border-color:#d7b56d!important;outline-color:#d7b56d!important}
 .admin-view a:hover,.admin-view button:hover{border-color:rgba(215,181,109,.45)}
+
+
+/* K-M Admin: Royal Navy & Electric Blue brand theme */
+:root {
+  --bg: #101b3b;
+  --panel: #17264d;
+  --green: #7fa6ff;
+  --lime: #477bff;
+  --muted: #a9b8d7;
+  --line: rgba(155,184,255,.18);
+  --admin-bg: #101b3b;
+  --admin-panel: #17264d;
+  --admin-accent: #477bff;
+  --admin-line: rgba(155,184,255,.2);
+}
+.admin-view, .admin-shell, .admin-content {
+  color: #fff !important;
+  background: #101b3b !important;
+}
+.admin-topbar, .admin-sidebar, .admin-card, .admin-panel,
+.admin-stat-card, .admin-table-wrap, .admin-form-card,
+.admin-modal, .admin-view > .panel {
+  color: #fff !important;
+  background: #17264d !important;
+  border-color: rgba(155,184,255,.2) !important;
+}
+.admin-topbar {
+  background: rgba(12,23,53,.97) !important;
+  border-bottom-color: rgba(155,184,255,.2) !important;
+}
+.admin-topbar .brand-mark {
+  color: #fff !important;
+  background: linear-gradient(145deg, #294b98, #17264d) !important;
+  border-color: rgba(127,166,255,.48) !important;
+}
+.admin-topbar .brand-mark span, .admin-workspace-label,
+.admin-view .section-kicker, .admin-view .analytics-kpis article strong,
+.admin-view .finance-kpis article strong, .admin-view .overview-grid article strong,
+.admin-view .campaign-item a, .admin-view .product-price,
+.admin-view .managed-placeholder, .admin-view .empty-state svg {
+  color: #7fa6ff !important;
+}
+.admin-menu-toggle, .admin-topbar .admin-menu-toggle.admin-menu-toggle-header {
+  color: #fff !important;
+  background: linear-gradient(135deg,#294b98,#17264d) !important;
+  border-color: rgba(127,166,255,.48) !important;
+}
+.admin-view .admin-tabs button.selected,
+.admin-view > .panel > .admin-tabs button.selected {
+  color: #fff !important;
+  background: rgba(71,123,255,.22) !important;
+  border-color: rgba(71,123,255,.52) !important;
+  box-shadow: inset 3px 0 #477bff;
+}
+.admin-view .admin-tabs button:hover,
+.admin-view > .panel > .admin-tabs button:hover {
+  color: #fff !important;
+  background: rgba(71,123,255,.13) !important;
+}
+.admin-view button.primary, .admin-view .primary-button,
+.admin-view .admin-primary, .admin-view [data-variant="primary"] {
+  color: #fff !important;
+  background: #477bff !important;
+  border-color: #477bff !important;
+}
+.admin-view input, .admin-view select, .admin-view textarea,
+.admin-login-form input, .finance-form input, .finance-form select,
+.finance-table select, .enquiry-tools input, .enquiry-tools select,
+.campaign-form input, .campaign-form select, .campaign-form textarea,
+.campaign-list input, .campaign-actions select, .product-editor input,
+.product-editor select, .product-editor textarea {
+  color: #fff !important;
+  background: #0c1735 !important;
+  border-color: rgba(155,184,255,.22) !important;
+}
+.admin-view input:focus, .admin-view select:focus,
+.admin-view textarea:focus { border-color: #477bff !important; }
+.admin-view .admin-heading, .admin-view > .panel > .panel-toolbar,
+.admin-view .analytics-kpis article, .admin-view .analytics-chart-card,
+.admin-view .finance-kpis article, .admin-view .finance-form,
+.admin-view .finance-table, .admin-view .overview-grid article,
+.admin-view .campaign-form, .admin-view .product-editor {
+  background: linear-gradient(145deg, #1c3062, #142246) !important;
+  border-color: rgba(155,184,255,.18) !important;
+}
+.admin-view .admin-notice {
+  color: #dce7ff !important;
+  background: rgba(71,123,255,.13) !important;
+  border-color: rgba(71,123,255,.4) !important;
+}
+.admin-view .admin-sidebar-utilities button {
+  color: #eaf0ff !important;
+  background: rgba(71,123,255,.10) !important;
+  border-color: rgba(71,123,255,.24) !important;
+}
+.admin-view .admin-sidebar-utilities button svg,
+.admin-view .admin-tabs button svg { color: #7fa6ff !important; }
+.admin-view .click-bar {
+  background: linear-gradient(180deg,#7fa6ff,#477bff) !important;
+}
+.admin-view .click-chart { border-color: rgba(155,184,255,.2); }
+.admin-view .recent-click-icon, .admin-view .activity-tag,
+.admin-view .finance-status {
+  color: #dce7ff !important;
+  background: rgba(71,123,255,.18) !important;
+}
+.admin-view .admin-tabs.sidebar-open {
+  background: linear-gradient(180deg,#17264d,#101b3b) !important;
+  border-color: rgba(155,184,255,.2) !important;
+}
+.admin-view .admin-tabs.sidebar-open:before { color: #7fa6ff !important; }
+.admin-view .admin-tabs button:focus-visible,
+.admin-view button:focus-visible { outline-color: #7fa6ff !important; }
+@media (max-width:760px) {
+  .admin-view > .panel > .admin-tabs {
+    background: rgba(12,23,53,.98) !important;
+    border-top-color: rgba(155,184,255,.2) !important;
+  }
+}
