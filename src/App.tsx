@@ -31,7 +31,7 @@ function App(){
  const [active,setActive]=useState('home'),[mobileOpen,setMobileOpen]=useState(false),[category,setCategory]=useState('All');
  const [adminMenuOpen,setAdminMenuOpen]=useState(false);
  const [assistantOpen,setAssistantOpen]=useState(false),[assistantNotice,setAssistantNotice]=useState(false),[assistantInput,setAssistantInput]=useState(''),[assistantBusy,setAssistantBusy]=useState(false),[assistantMessages,setAssistantMessages]=useState<{role:'user'|'assistant';content:string}[]>([{role:'assistant',content:'Hello! I’m the K-M assistant. Ask me about products, affiliate offers, promotions, or how K-M works. I’ll explain things step by step.'}]);
- const [selectedProduct,setSelectedProduct]=useState<Product|null>(null),[productReviews,setProductReviews]=useState<any[]>([]),[reviewForm,setReviewForm]=useState({name:'',rating:'5',review:''}),[reviewNotice,setReviewNotice]=useState('');
+ const [selectedProduct,setSelectedProduct]=useState<Product|null>(null),[selectedImageIndex,setSelectedImageIndex]=useState(0),[productReviews,setProductReviews]=useState<any[]>([]),[reviewForm,setReviewForm]=useState({name:'',rating:'5',review:''}),[reviewNotice,setReviewNotice]=useState('');
  const [templateCategory,setTemplateCategory]=useState('All'),[selectedForgeTemplate,setSelectedForgeTemplate]=useState<ForgeTemplate|null>(null);
  const [jobMode,setJobMode]=useState<'resume'|'cover'>('resume');
  const [jobStyle,setJobStyle]=useState<'classic'|'modern'>('classic');
