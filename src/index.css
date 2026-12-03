@@ -625,3 +625,167 @@ section { scroll-margin-top: 24px; }
 
 /* Featured campaign long-description toggle */
 .public-campaign-card .campaign-description p{margin:10px 0 4px;line-height:1.7;overflow-wrap:anywhere}.campaign-description-toggle{display:inline-flex;align-items:center;gap:7px;margin:3px 0 12px;padding:5px 0;border:0;background:transparent;color:var(--accent,#b8ed69);font:inherit;font-size:13px;font-weight:750;cursor:pointer}.campaign-description-toggle:hover{text-decoration:underline}.campaign-description-toggle:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:3px}
+
+
+/* K-M digital products foundation */
+.product-suite.section {
+  max-width: none;
+  margin: 0;
+  padding: 88px max(34px, calc((100% - 1092px) / 2));
+  color: #18231d;
+  background: #f7f5ef;
+}
+.product-suite-heading {
+  max-width: 1092px;
+  margin: 0 auto 34px;
+  display: grid;
+  grid-template-columns: 1fr .72fr;
+  align-items: end;
+  gap: 42px;
+}
+.product-suite-kicker {
+  color: #54715d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.product-suite-heading h2 {
+  margin: 17px 0 0;
+  color: #17221b;
+  font: 800 clamp(36px, 5vw, 58px)/1.08 Manrope, sans-serif;
+  letter-spacing: -2.8px;
+}
+.product-suite-heading h2 span { color: #54715d; }
+.product-suite-heading > p {
+  max-width: 450px;
+  margin: 0 0 5px;
+  color: #5c6a60;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.product-suite-grid {
+  max-width: 1092px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.product-suite-card {
+  --product-accent: #e4572e;
+  --product-tint: #fff0e9;
+  min-width: 0;
+  padding: 30px;
+  border: 1px solid #e5e1d8;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 16px 42px rgba(30, 40, 32, .055);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.product-suite-card.jobready-card {
+  --product-accent: #0f766e;
+  --product-tint: #e8f5f2;
+}
+.product-suite-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.product-suite-number {
+  color: #849087;
+  font: 700 12px Manrope, sans-serif;
+  letter-spacing: 1px;
+}
+.product-suite-tag {
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: var(--product-accent);
+  background: var(--product-tint);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+}
+.product-suite-symbol {
+  width: 54px;
+  height: 54px;
+  margin: 27px 0 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: var(--product-accent);
+  background: var(--product-tint);
+  font: 800 17px Manrope, sans-serif;
+  letter-spacing: -1px;
+}
+.product-suite-card h3 {
+  margin: 0 0 7px;
+  color: #18231d;
+  font: 800 28px Manrope, sans-serif;
+  letter-spacing: -1px;
+}
+.product-suite-subtitle {
+  margin: 0 0 13px !important;
+  color: #34483b !important;
+  font-size: 14px !important;
+  font-weight: 700;
+}
+.product-suite-card > p:not(.product-suite-subtitle) {
+  margin: 0 0 17px;
+  color: #647168;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.product-suite-card ul {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  margin: 0 0 25px;
+  padding: 0;
+  list-style: none;
+}
+.product-suite-card li {
+  position: relative;
+  padding-left: 23px;
+  color: #425248;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.product-suite-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--product-accent);
+  font-weight: 900;
+}
+.product-suite-action {
+  min-height: 46px;
+  margin-top: auto;
+  padding: 12px 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--product-accent);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .18s ease, filter .18s ease;
+}
+.product-suite-action:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.product-suite-action:focus-visible {
+  outline: 3px solid var(--product-accent);
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .product-suite.section { padding: 68px 20px; }
+  .product-suite-heading { grid-template-columns: 1fr; gap: 14px; margin-bottom: 25px; }
+  .product-suite-heading h2 { letter-spacing: -1.8px; }
+  .product-suite-grid { grid-template-columns: 1fr; gap: 15px; }
+  .product-suite-card { padding: 24px; }
+}
