@@ -1535,3 +1535,117 @@ body { background: var(--km-navy); }
 @media(prefers-reduced-motion:reduce) {
   .hero-float-tag,.feature-art::before,.hero-card-top::after {animation:none!important}
 }
+
+
+/* K-M animated product discovery showcase */
+@media (prefers-reduced-motion:no-preference) {
+  .offers-section .discovery-tools {
+    position:relative;
+    isolation:isolate;
+  }
+  .offers-section .discovery-tools::after {
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:-9px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(127,166,255,.42),transparent);
+    transform:scaleX(.35);
+    transform-origin:center;
+    animation:km-discovery-line 5s ease-in-out infinite alternate;
+    pointer-events:none;
+  }
+  .offers-section .offer-grid .product-card {
+    animation:km-product-arrive .7s cubic-bezier(.2,.75,.25,1) both;
+  }
+  .offers-section .offer-grid .product-card:nth-child(2n) { animation-delay:.07s; }
+  .offers-section .offer-grid .product-card:nth-child(3n) { animation-delay:.14s; }
+  .offers-section .offer-grid .product-card:nth-child(4n) { animation-delay:.21s; }
+  .offers-section .product-card {
+    isolation:isolate;
+    background-image:linear-gradient(145deg,rgba(71,123,255,.075),transparent 42%);
+  }
+  .offers-section .product-card::before {
+    content:"";
+    position:absolute;inset:0 0 auto;height:3px;z-index:4;
+    background:linear-gradient(90deg,transparent,#477bff,#a9c2ff,transparent);
+    background-size:220% 100%;
+    opacity:.45;
+    animation:km-product-edge 7s linear infinite;
+    pointer-events:none;
+  }
+  .offers-section .product-media-gallery {
+    position:relative;
+    overflow:hidden;
+    border-radius:inherit;
+    background:linear-gradient(135deg,rgba(71,123,255,.12),rgba(16,27,59,.3));
+  }
+  .offers-section .product-media-gallery::after,
+  .offers-section .product-card>.product-media::after {
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.11) 48%,transparent 70%);
+    transform:translateX(-130%);
+    transition:transform .9s ease;
+    pointer-events:none;
+  }
+  .offers-section .product-card:hover .product-media-gallery::after {
+    transform:translateX(130%);
+  }
+  .offers-section .product-card .product-media {
+    transition:transform .8s cubic-bezier(.2,.75,.25,1),filter .55s ease;
+  }
+  .offers-section .product-card:hover .product-media {
+    transform:scale(1.055);
+    filter:saturate(1.12) contrast(1.025);
+  }
+  .offers-section .product-card .offer-tag,
+  .offers-section .product-card .featured-label,
+  .offers-section .product-card .deal-label {
+    box-shadow:0 7px 22px rgba(0,0,0,.2);
+    backdrop-filter:blur(12px);
+    transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .offers-section .product-card:hover .offer-tag,
+  .offers-section .product-card:hover .featured-label,
+  .offers-section .product-card:hover .deal-label {
+    transform:translateY(-2px);
+    box-shadow:0 10px 28px rgba(71,123,255,.2);
+  }
+  .offers-section .product-card .product-price {
+    text-shadow:0 0 22px rgba(71,123,255,.18);
+  }
+  .offers-section .product-card .product-visit {
+    position:relative;
+    overflow:hidden;
+  }
+  .offers-section .product-card .product-visit::after {
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.16) 50%,transparent 78%);
+    transform:translateX(-120%);
+    transition:transform .65s ease;
+    pointer-events:none;
+  }
+  .offers-section .product-card .product-visit:hover::after { transform:translateX(120%); }
+}
+@keyframes km-product-arrive {
+  from { opacity:0; transform:translateY(22px) scale(.985); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes km-product-edge {
+  from { background-position:100% 0; }
+  to { background-position:-120% 0; }
+}
+@keyframes km-discovery-line {
+  from { transform:scaleX(.25);opacity:.35; }
+  to { transform:scaleX(1);opacity:.9; }
+}
+@media(max-width:760px) {
+  .offers-section .offer-grid .product-card { animation-delay:0s!important; }
+  .offers-section .product-card:hover .product-media { transform:scale(1.015); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .offers-section .offer-grid .product-card,
+  .offers-section .product-card::before { animation:none!important; }
+  .offers-section .product-card .product-media,
+  .offers-section .product-card .product-visit::after { transition:none!important; }
+}
