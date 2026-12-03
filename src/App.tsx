@@ -140,8 +140,8 @@ function App(){
     <div className="product-suite-symbol" aria-hidden="true">JR</div>
     <h3>JobReady</h3>
     <p className="product-suite-subtitle">Make your next application your strongest one.</p>
-    <p>Create clear, professional resumes and tailored cover letters with AI assistance. Build an ATS-friendly resume and prepare for your next interview.</p>
-    <ul><li>Resume builder with live preview</li><li>AI-assisted cover letters and summaries</li><li>Interview preparation tools</li></ul>
+    <p>Create a clear, professional resume and tailored cover letter. Use the built-in ATS checklist to improve your application before sending it.</p>
+    <ul><li>Resume builder with live preview</li><li>Cover-letter editor and preview</li><li>ATS checklist and application tips</li></ul>
     <button className="product-suite-action" type="button" onClick={()=>goTo('jobready')}>Open JobReady <ArrowRight size={16}/></button>
    </article>
   </div>
