@@ -1386,3 +1386,37 @@ body { background: var(--km-navy); }
 @media (max-width:760px) {
   .site-shell::before { display:none; }
 }
+
+
+/* Interactive 3D depth for product and template cards */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .km-tilt-card {
+    --km-tilt-x:0deg; --km-tilt-y:0deg; --km-glare-x:50%; --km-glare-y:50%;
+    transform:perspective(1100px) rotateX(var(--km-tilt-y)) rotateY(var(--km-tilt-x)) translateZ(0);
+    transform-style:preserve-3d;
+    will-change:transform;
+    transition:transform .22s ease-out,box-shadow .35s ease,border-color .35s ease;
+    isolation:isolate;
+  }
+  .km-tilt-card::before {
+    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+    background:radial-gradient(280px circle at var(--km-glare-x) var(--km-glare-y),rgba(169,194,255,.18),transparent 72%);
+    opacity:0;transition:opacity .3s ease;
+  }
+  .km-tilt-card:hover::before{opacity:1}
+  .km-tilt-card:hover {
+    transform:perspective(1100px) rotateX(var(--km-tilt-y)) rotateY(var(--km-tilt-x)) translateY(-7px) scale(1.008);
+    border-color:rgba(127,166,255,.72);
+    box-shadow:0 30px 70px rgba(0,0,0,.34),0 0 32px rgba(71,123,255,.18);
+  }
+  .km-tilt-card .forge-preview,.km-tilt-card .product-media-gallery,.km-tilt-card>.product-media {
+    transform:translateZ(18px);
+  }
+}
+@media (hover:none),(pointer:coarse) {
+  .km-tilt-card{transform:none!important}
+}
+@media (prefers-reduced-motion:reduce) {
+  .km-tilt-card,.km-tilt-card:hover{transform:none!important;will-change:auto}
+  .km-tilt-card::before{display:none}
+}
