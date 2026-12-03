@@ -6,6 +6,7 @@ interface Env {
   ADMIN_EMAIL: string;
   ADMIN_PASSWORD: string;
   SESSION_SECRET: string;
+  GEMINI_API_KEY?: string;
 }
 type Row = Record<string, any>;
 const json = (data: unknown, status=200, headers: Record<string,string>={}) => new Response(JSON.stringify(data), {status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
@@ -112,13 +113,19 @@ async function handle(request:Request,env:Env):Promise<Response> {
  if(p==="/api/assistant"&&method==="POST"){
   const b=await readBody(request),message=clean(b.message,1200);
   if(message.length<2)return fail("Please enter a question.");
-  const history=Array.isArray(b.history)?b.history.slice(-8).map((m:any)=>({role:m?.role==="assistant"?"assistant":"user",content:clean(m?.content,1200)})).filter((m:any)=>m.content):[];
+  if(!env.GEMINI_API_KEY)return fail("The Gemini AI assistant is not configured yet. The administrator must add the Gemini API key to Cloudflare Worker secrets.",503);
+  const history=Array.isArray(b.history)?b.history.slice(-8).map((m:any)=>({role:m?.role==="assistant"?"model":"user",parts:[{text:clean(m?.content,1200)}]})).filter((m:any)=>m.parts[0].text):[];
   const offers=await all(env.DB,"SELECT name,category,description,price,currency,affiliate_url FROM products WHERE published=1 ORDER BY featured DESC,created_at DESC LIMIT 20");
   const context=offers.map(x=>({name:x.name,category:x.category,description:x.description,price:x.price,currency:x.currency,url:x.affiliate_url}));
   const system="You are the K-M Promotions & Affiliate Hub website assistant. Be warm, professional, clear and detailed. Explain answers in well-structured plain language with short headings or numbered steps when useful. Help visitors understand K-M, published offers, affiliate marketing, product discovery, business promotion, sponsored placements and how to contact the team. Use only the published offer catalogue supplied below for current K-M product facts. Never invent prices, commissions, availability, partner approvals, guarantees, contact details or policies. If information is missing or uncertain, invite the visitor to use the contact action buttons displayed beneath your response. Do not include raw URLs, markdown links, website addresses, WhatsApp links, or email addresses in your answer; the website displays dedicated contact buttons. Never mention kmpromotions.com, www.kmpromotions.com, or any unregistered/custom domain. For affiliate links, disclose that K-M may earn a commission. Do not claim to be a human. Keep responses helpful and focused. Published K-M offers: "+JSON.stringify(context);
-  const messages=[{role:"system",content:system},...history,{role:"user",content:message}];
-  const result=await env.AI.run("@cf/meta/llama-3.1-8b-fast-v2",{messages,max_tokens:1100,temperature:0.35});
-  const answer=clean(result?.response,7000);
+  const contents=[...history,{role:"user",parts:[{text:message}]}];
+  let response:Response;
+  try{
+   response=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents,generationConfig:{temperature:0.35,maxOutputTokens:1100}})});
+  }catch(e){console.error("Gemini request failed",e);return fail("The AI service could not be reached. Please try again shortly.",502);}
+  const result:any=await response.json().catch(()=>null);
+  if(!response.ok){console.error("Gemini API returned status",response.status);return fail("Gemini could not complete the request. Please try again shortly.",502);}
+  const answer=clean(result?.candidates?.[0]?.content?.parts?.map((part:any)=>part.text||"").join("\n"),7000);
   if(!answer)return fail("The assistant could not generate an answer. Please try again.",503);
   return json({ok:true,answer});
  }
