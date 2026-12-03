@@ -432,3 +432,77 @@
 }
 
 /* Keep admin theme included in the latest unified-theme deployment. */
+
+
+/* K-M admin workspace: unified navy/blue system and desktop-first dashboard */
+.admin-view {
+  max-width:1440px;
+  padding:38px clamp(18px,3.5vw,54px) 100px;
+  color:#edf2ff;
+}
+.admin-view .admin-heading { border:1px solid rgba(155,184,255,.17);border-radius:18px;padding:22px 24px;background:linear-gradient(120deg,rgba(28,48,98,.76),rgba(16,27,59,.72)); }
+.admin-view .admin-heading h1,.admin-view h2,.admin-view h3,.admin-view h4 { color:#f1f5ff; }
+.admin-view .admin-heading p,.admin-view .overview-heading p { color:#b0bfdf; }
+.admin-view>.panel>.panel-toolbar { background:linear-gradient(145deg,#1c3062,#142246)!important;border-color:rgba(155,184,255,.2)!important; }
+.admin-view>.panel>.admin-tabs { border-right-color:rgba(155,184,255,.2); }
+.admin-view>.panel>.admin-tabs button { color:#c2cfea;border-color:transparent;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease; }
+.admin-view>.panel>.admin-tabs button:hover { color:#fff;background:rgba(71,123,255,.13);border-color:rgba(155,184,255,.16);transform:translateX(2px); }
+.admin-view>.panel>.admin-tabs button.selected { color:#fff;background:linear-gradient(110deg,rgba(71,123,255,.27),rgba(71,123,255,.1));border-color:rgba(155,184,255,.2);box-shadow:inset 3px 0 #7fa6ff; }
+.admin-view .overview-grid article,.admin-view .analytics-kpis article,.admin-view .analytics-chart-card,
+.admin-view .finance-kpis article,.admin-view .finance-form,.admin-view .finance-table,
+.admin-view .campaign-form,.admin-view .product-editor,.admin-view .login-card {
+  background:linear-gradient(145deg,#1c3062,#142246)!important;
+  border:1px solid rgba(155,184,255,.18)!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.14);
+}
+.admin-view .overview-grid article strong,.admin-view .analytics-kpis article strong { color:#9bb8ff!important; }
+.admin-view .overview-grid article span,.admin-view .analytics-kpis article>span,
+.admin-view .overview-note,.admin-view .management-title span { color:#b0bfdf; }
+.admin-view .admin-products { grid-template-columns:minmax(320px,.9fr) minmax(0,1.1fr);gap:26px; }
+.admin-view input,.admin-view select,.admin-view textarea {
+  color:#eef3ff!important;background:#0c1735!important;border-color:rgba(155,184,255,.22)!important;
+}
+.admin-view input::placeholder,.admin-view textarea::placeholder { color:#8397c2!important; }
+.admin-view input:focus,.admin-view select:focus,.admin-view textarea:focus {
+  outline:none;border-color:#7fa6ff!important;box-shadow:0 0 0 3px rgba(71,123,255,.15);
+}
+.admin-view .managed-product,.admin-view .enquiry,.admin-view .campaign-item,
+.admin-view .review-admin-item,.admin-view .finance-row,.admin-view .recent-click {
+  border-color:rgba(155,184,255,.16);
+}
+.admin-view .managed-product,.admin-view .enquiry { background:rgba(18,33,70,.48);border-radius:13px;padding:13px;margin-bottom:10px; }
+.admin-view .managed-product-info span,.admin-view .managed-product-info small,
+.admin-view .enquiry-meta,.admin-view .campaign-item small { color:#a9b8d7; }
+.admin-view .managed-actions button,.admin-view .admin-sidebar-utilities button {
+  border-color:rgba(155,184,255,.22)!important;background:rgba(71,123,255,.1)!important;color:#dce7ff!important;
+}
+.admin-view .admin-sidebar-utilities button:hover,.admin-view .managed-actions button:hover { background:rgba(71,123,255,.22)!important; }
+.admin-view .button-primary { background:linear-gradient(115deg,#477bff,#315fe0)!important;color:#fff!important;border-color:rgba(169,194,255,.3)!important; }
+.admin-view button:focus-visible,.admin-view a:focus-visible { outline:2px solid #9bb8ff!important;outline-offset:3px; }
+.admin-view .admin-notice { color:#e4edff!important;background:rgba(71,123,255,.13)!important;border-color:rgba(127,166,255,.38)!important; }
+.admin-view .error-text { color:#ffb7c0; }
+.admin-view .admin-menu-backdrop { background:rgba(2,7,20,.65);backdrop-filter:blur(4px); }
+.admin-view .admin-tabs.sidebar-open { background:linear-gradient(180deg,#17264d,#0c1735)!important;border-right-color:rgba(155,184,255,.24)!important; }
+.admin-view .admin-tabs.sidebar-open:before { color:#9bb8ff!important; }
+.admin-view .click-bar { background:linear-gradient(180deg,#9bb8ff,#477bff)!important; }
+.admin-view .click-chart { border-color:rgba(155,184,255,.2); }
+@media(min-width:1300px) {
+  .admin-view>.panel { grid-template-columns:230px minmax(0,1fr);column-gap:30px; }
+}
+@media(max-width:1050px) {
+  .admin-view .admin-products { grid-template-columns:1fr; }
+}
+@media(max-width:760px) {
+  .admin-view { padding:24px 14px 80px; }
+  .admin-view .admin-heading { padding:16px; }
+  .admin-view>.panel>.admin-tabs { background:#101e41!important;border-color:rgba(155,184,255,.2)!important; }
+  .admin-view .overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .admin-view .analytics-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .admin-view .product-form-row { grid-template-columns:1fr; }
+  .admin-view .campaign-manager { grid-template-columns:1fr; }
+}
+@media(max-width:430px) {
+  .admin-view .overview-grid { grid-template-columns:1fr 1fr;gap:8px; }
+  .admin-view .overview-grid article { padding:13px; }
+  .admin-view .admin-topbar .brand-copy small { letter-spacing:.04em; }
+}
