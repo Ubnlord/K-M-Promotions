@@ -1278,3 +1278,5 @@ body { background: var(--km-navy); }
   .hero { max-width: 1500px; }
   .section, .advertise-section, .footer-main, .footer-bottom { max-width: 1440px; }
 }
+
+/* Latest deployment includes the matching K-M admin theme. */
