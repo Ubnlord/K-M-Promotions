@@ -169,11 +169,14 @@ function App(){
     {forgeTemplates.filter(t=>templateCategory==='All'||t.category===templateCategory).map(t=><article className="forge-template-card" key={t.slug}>
      <button type="button" className="forge-preview-trigger" onClick={()=>setSelectedForgeTemplate(t)} aria-label={'Preview '+t.name}>
       <div className={'forge-preview '+t.style}>
-       <div className="forge-browser"><span></span><span></span><span></span><i>PREVIEW</i></div>
+       <div className="forge-browser"><span></span><span></span><span></span><i>LIVE DESIGN PREVIEW</i></div>
        <div className="forge-screen">
-        <div className="forge-screen-nav"><b>{t.name.split(' ')[0].toUpperCase()}</b><span></span><span></span><span></span></div>
-        <div className="forge-screen-hero"><small>{t.category.toUpperCase()} WEBSITE</small><strong>{t.name}</strong><i></i><em></em></div>
-        <div className="forge-screen-content"><span></span><span></span><span></span></div>
+        <div className="forge-screen-nav"><b>{t.name.split(' ')[0].toUpperCase()}<small> STUDIO</small></b><div className="forge-nav-links"><span>HOME</span><span>ABOUT</span><span>SERVICES</span><span>CONTACT</span></div><i>LET'S TALK</i></div>
+        <div className="forge-screen-hero">
+         <div className="forge-hero-copy"><small>{t.category.toUpperCase()} · MADE WITH PURPOSE</small><strong>{t.style==='restaurant'?'Good food. Great times.':t.style==='salon'?'Your beauty, elevated.':t.style==='realty'?'Find your place in the world.':t.style==='church'?'A place to belong.':t.style==='fitness'?'Stronger starts here.':'Everyday, thoughtfully chosen.'}</strong><p>{t.style==='restaurant'?'Fresh flavours. Beautiful moments.':t.style==='salon'?'Feel confident in your own glow.':t.style==='realty'?'Spaces that feel like home.':t.style==='church'?'Faith, friendship and community.':t.style==='fitness'?'Move better. Feel stronger.':'Discover pieces you will love.'}</p><em>{t.style==='salon'?'BOOK AN APPOINTMENT':t.style==='realty'?'EXPLORE PROPERTIES':t.style==='church'?'PLAN YOUR VISIT':t.style==='fitness'?'START YOUR JOURNEY':t.style==='store'?'SHOP COLLECTION':'VIEW OUR MENU'}</em></div>
+         <div className="forge-hero-image" aria-hidden="true"></div>
+        </div>
+        <div className="forge-screen-content"><span><b>{t.style==='restaurant'?'OUR MENU':t.style==='salon'?'OUR SERVICES':t.style==='realty'?'FEATURED HOMES':t.style==='church'?'GET CONNECTED':t.style==='fitness'?'OUR PROGRAMMES':'NEW ARRIVALS'}</b><i></i></span><span><b>{t.style==='restaurant'?'MADE FRESH':t.style==='salon'?'EXPERT CARE':t.style==='realty'?'LOCAL EXPERTISE':t.style==='church'?'GROW TOGETHER':t.style==='fitness'?'REAL RESULTS':'QUALITY FIRST'}</b><i></i></span><span><b>{t.style==='restaurant'?'RESERVE A TABLE':t.style==='salon'?'MEET THE TEAM':t.style==='realty'?'BOOK A VIEWING':t.style==='church'?'UPCOMING EVENTS':t.style==='fitness'?'JOIN THE CLUB':'SHOP THE EDIT'}</b><i></i></span></div>
        </div>
       </div>
      </button>
