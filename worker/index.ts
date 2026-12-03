@@ -46,11 +46,13 @@ function product(row:Row,origin:string) {
 }
 async function mediaUpload(env:Env,input:any[],folder='products') {
  if(!env.MEDIA_BUCKET)throw new Error("Media storage is not enabled yet. Enable R2 and connect the MEDIA_BUCKET binding.");
- if(input.length>10)throw new Error("A product can have up to 10 photos/videos.");
+ if(input.length>30)throw new Error("A product can have up to 30 photos/videos.");
+ const totalEncoded=input.reduce((total,f)=>total+(typeof f.data==="string"?f.data.length:0),0);
+ if(totalEncoded>60000000)throw new Error("Keep the total product media upload under 45 MB.");
  const out=[];
  for(const f of input) {
   const type=clean(f.type,100), allowed=["image/png","image/jpeg","image/webp","image/avif","image/gif","video/mp4","video/webm","video/quicktime"];
-  if(!allowed.includes(type)||typeof f.data!=="string"||f.data.length>16800000)throw new Error("Unsupported media format or file too large. Use PNG/JPG/WebP or MP4/WebM/MOV up to 12 MB each.");
+  if(!allowed.includes(type)||typeof f.data!=="string"||f.data.length>11200000)throw new Error("Unsupported media format or file too large. Use PNG/JPG/WebP or MP4/WebM/MOV up to 8 MB each.");
   const ext=({"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/avif":"avif","image/gif":"gif","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov"} as Record<string,string>)[type];
   const key=`${folder}/${Date.now()}-${id()}.${ext}`;
   const bytes=Uint8Array.from(atob(f.data),c=>c.charCodeAt(0));
