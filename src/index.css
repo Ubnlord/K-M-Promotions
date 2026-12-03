@@ -1174,3 +1174,107 @@ body,.site-shell{background:#080b0a;color:#f2eee4}
 .forge-premium-modal .forge-detail-note{display:block;margin-top:13px;line-height:1.65;color:#a7aaa3}
 @media(max-width:900px){.forge-premium-modal{grid-template-columns:1fr!important;gap:12px!important;padding:24px!important}.forge-premium-stage .forge-preview{height:360px}.forge-premium-stage .forge-screen{height:320px}.forge-premium-stage .forge-screen-hero{height:190px;min-height:190px}.forge-premium-stage .forge-hero-image{height:150px}}
 @media(max-width:560px){.forge-premium-modal{width:calc(100vw - 18px)!important;padding:15px!important;max-height:94vh!important}.forge-premium-stage .forge-preview{height:270px;padding:9px 9px 0}.forge-premium-stage .forge-screen{height:245px;padding:0 9px}.forge-premium-stage .forge-screen-nav{height:30px}.forge-premium-stage .forge-nav-links{display:none}.forge-premium-stage .forge-screen-hero{height:140px;min-height:140px;padding:10px;gap:7px}.forge-premium-stage .forge-hero-copy strong{font-size:17px}.forge-premium-stage .forge-hero-copy p{font-size:6px}.forge-premium-stage .forge-hero-copy em{font-size:5px;padding:5px}.forge-premium-stage .forge-hero-image{height:110px}.forge-premium-stage .forge-screen-content span{height:43px;padding:6px}.forge-premium-stage .forge-screen-content span b{font-size:5px}.forge-preview-caption span,.forge-premium-includes span{font-size:8px}.forge-premium-modal .forge-detail-copy{padding:12px 2px}}
+
+
+/* K-M Royal Navy & Electric Blue brand theme */
+:root {
+  color-scheme: dark;
+  --bg: #101b3b;
+  --panel: #17264d;
+  --green: #7fa6ff;
+  --lime: #477bff;
+  --muted: #a9b8d7;
+  --line: rgba(155, 184, 255, .18);
+  --km-navy: #101b3b;
+  --km-panel: #17264d;
+  --km-blue: #477bff;
+  --km-blue-soft: #7fa6ff;
+  --km-text: #ffffff;
+  --km-muted: #a9b8d7;
+}
+html, body { background: var(--km-navy); color: var(--km-text); }
+body { background: var(--km-navy); }
+.site-shell {
+  color: var(--km-text);
+  background:
+    radial-gradient(ellipse at 84% 2%, rgba(71,123,255,.20), transparent 34%),
+    radial-gradient(ellipse at 8% 42%, rgba(71,123,255,.09), transparent 38%),
+    var(--km-navy);
+}
+.topbar, .footer { background: rgba(12, 23, 53, .96); border-color: var(--line); }
+.brand, .brand-mark, .brand-mark span { color: var(--km-text); }
+.brand-mark, .brand-mark span, .eyebrow, .section-kicker,
+.nav-link:hover, .nav-link.active, .hero h1 span, .section h2 span,
+.how-section h2 span, .advertise-copy h2 span, .hero-card-bottom,
+.live-label, .hero-card-bottom strong, .pulse-dot,
+.trust-strip svg, .offer-icon, .offer-tag, .product-price,
+.public-pricing-plan b, .detail-pricing-grid article b,
+.steps-grid article > span, .advertise-points svg, .form-icon,
+.disclosure svg, .footer-main > p, .success-text {
+  color: var(--km-blue-soft);
+}
+.button-primary, .filter-chip:hover, .filter-chip.selected {
+  color: #fff;
+  background: var(--km-blue);
+  border-color: var(--km-blue);
+  box-shadow: 0 10px 28px rgba(71,123,255,.22);
+}
+.button-primary:hover { background: #5d8aff; }
+.button-outline, .button-quiet, .admin-link, .menu-toggle,
+.filter-chip, .trust-strip, .offer-card, .steps-grid article,
+.contact-card, .hero-card, .public-pricing-plans, .detail-pricing-plans {
+  border-color: var(--line);
+}
+.button-outline, .button-quiet, .admin-link, .menu-toggle,
+.filter-chip { background: rgba(255,255,255,.035); color: #e8efff; }
+.button-outline:hover, .button-quiet:hover {
+  border-color: rgba(71,123,255,.65);
+  background: rgba(71,123,255,.12);
+}
+.hero-card, .offer-card, .contact-card {
+  background: linear-gradient(145deg, rgba(29,49,96,.96), rgba(16,27,59,.98));
+  box-shadow: 0 26px 80px rgba(0,0,0,.24);
+}
+.hero-card { border-color: rgba(71,123,255,.34); }
+.glow-one, .glow-two { background: #477bff; }
+.art-orbit { border-color: rgba(127,166,255,.28); }
+.art-core {
+  color: #fff;
+  background: radial-gradient(circle at 30% 25%, #477bff, #17264d 75%);
+  border-color: rgba(127,166,255,.42);
+  box-shadow: 0 0 65px rgba(71,123,255,.24);
+}
+.hero-card-top, .hero-lead, .section-heading > p, .offer-card > p,
+.steps-grid p, .advertise-copy > p, .footer-main > p span {
+  color: var(--km-muted);
+}
+.discovery-tools input, .discovery-tools select, .contact-card input,
+.contact-card select, .contact-card textarea {
+  color: #fff;
+  background: #0c1735;
+  border-color: rgba(155,184,255,.22);
+}
+.discovery-tools input:focus, .discovery-tools select:focus,
+.contact-card input:focus, .contact-card select:focus,
+.contact-card textarea:focus { border-color: var(--km-blue); }
+.discovery-tools select option, .contact-card select option { background: #17264d; }
+.how-section {
+  background: linear-gradient(180deg, rgba(34,59,112,.72), rgba(16,27,59,.42));
+  border-color: var(--line);
+}
+.steps-grid article { background: rgba(12,23,53,.7); }
+.offer-icon { background: radial-gradient(circle, #294b98, #101b3b 72%); }
+.offer-tag, .public-pricing-plans, .detail-pricing-plans,
+.public-pricing-plan { background: rgba(71,123,255,.10); }
+.public-pricing-plans, .detail-pricing-plans { border-color: rgba(71,123,255,.28); }
+.public-pricing-plan-grid .public-pricing-plan,
+.detail-pricing-grid article { background: rgba(255,255,255,.045); }
+.footer { background: #0b1530; }
+.footer-links button, .footer-bottom { color: #a9b8d7; }
+.nav-links.open { background: #17264d; }
+.pulse-dot { background: var(--km-blue); box-shadow: 0 0 0 5px rgba(71,123,255,.16); }
+.product-media, .product-media-gallery video { background: #0c1735; }
+@media (min-width: 1100px) {
+  .hero { max-width: 1500px; }
+  .section, .advertise-section, .footer-main, .footer-bottom { max-width: 1440px; }
+}
