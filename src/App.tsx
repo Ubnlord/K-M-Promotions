@@ -76,6 +76,16 @@ function App(){
  useEffect(()=>{let live=true;auth.getUser().then(u=>{if(live)setUser(u);}).catch(()=>{}).finally(()=>{if(live)setAuthReady(true);});loadProducts();loadPublicCampaigns();return()=>{live=false;};},[]);
  useEffect(()=>{if(user){loadProducts(true);loadEnquiries();loadCampaigns();loadAdminReviews();loadSubscribers();}},[user]);
  useEffect(()=>{const syncProductRoute=()=>{const match=window.location.pathname.match(/^\/product\/([^/]+)$/);if(!match){setSelectedProduct(null);return;}const found=products.find(p=>p.id===decodeURIComponent(match[1]));if(found){setSelectedProduct(found);document.title=found.name+' | K-M Promotions';api.get('/api/reviews/'+found.id).then(r=>setProductReviews(r.data.reviews??[])).catch(()=>setProductReviews([]));}};window.addEventListener('popstate',syncProductRoute);if(products.length)syncProductRoute();return()=>window.removeEventListener('popstate',syncProductRoute);},[products]);
+ useEffect(()=>{
+  if(adminOpen||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const selectors=['.hero-content','.hero-card','.trust-strip > div','.section-heading','.product-suite-heading','.product-suite-card','.forge-heading','.forge-template-card','.offer-card','.about-section > *','.about-values article','.steps-grid article','.advertise-copy','.contact-card','.newsletter-section > *','.jobready-heading','.jobready-mode','.jobready-form','.jobready-preview-column','.public-campaign-card'];
+  const targets=Array.from(document.querySelectorAll<HTMLElement>(selectors.join(',')));
+  if(!('IntersectionObserver' in window))return;
+  targets.forEach((el,index)=>{el.classList.add('km-reveal');el.style.setProperty('--km-reveal-delay',Math.min(index%6,5)*65+'ms');});
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('km-visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+  targets.forEach(el=>observer.observe(el));
+  return()=>observer.disconnect();
+ },[adminOpen]);
  const signIn=async(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();setAuthError('');try{await auth.signIn(loginEmail,loginPassword);window.location.reload();}catch{setAuthError('Sign-in failed. Check your administrator email and password.');}};
  const signOut=async()=>{await auth.signOut();setUser(null);setAdminOpen(true);setActive('home');window.history.replaceState({},'', '/admin');};
  const saveProduct=async(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();setSavingProduct(true);setNotice('');try{
