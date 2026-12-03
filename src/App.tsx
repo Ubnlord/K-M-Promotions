@@ -65,6 +65,23 @@ function App(){
  const moderateReview=async(r:any,status:string)=>{try{await api.put('/api/admin/reviews/'+r.id,{status});setAdminReviews(current=>current.map(item=>item.id===r.id?{...item,status}:item));setNotice('Review status updated.');}catch{setAuthError('Could not update review status.');}};
  const openProduct=async(p:Product)=>{window.history.pushState({},'', '/product/'+p.id);setSelectedProduct(p);setSelectedImageIndex(0);document.title=p.name+' | K-M Promotions';setReviewNotice('');setReviewForm({name:'',rating:'5',review:''});try{const r=await api.get('/api/reviews/'+p.id);setProductReviews(r.data.reviews??[]);}catch{setProductReviews([]);}};
  const closeProduct=()=>{setSelectedProduct(null);if(window.location.pathname.startsWith('/product/'))window.history.pushState({},'', '/');document.title='K-M Promotions | Discover. Promote. Earn.';};
+ useEffect(()=>{
+  if(!selectedProduct)return;
+  const previousOverflow=document.body.style.overflow;
+  document.body.style.overflow='hidden';
+  const mediaCount=selectedProduct.media?.length||(selectedProduct.imageUrl?1:0);
+  const handleGalleryKeys=(event:KeyboardEvent)=>{
+   const target=event.target as HTMLElement|null;
+   if(target&&(['INPUT','TEXTAREA','SELECT'].includes(target.tagName)||target.isContentEditable))return;
+   if(event.key==='Escape'){event.preventDefault();closeProduct();}
+   if(mediaCount>1&&(event.key==='ArrowLeft'||event.key==='ArrowRight')){
+    event.preventDefault();
+    setSelectedImageIndex(index=>(index+(event.key==='ArrowRight'?1:-1)+mediaCount)%mediaCount);
+   }
+  };
+  window.addEventListener('keydown',handleGalleryKeys);
+  return()=>{document.body.style.overflow=previousOverflow;window.removeEventListener('keydown',handleGalleryKeys);};
+ },[selectedProduct,selectedImageIndex]);
  const submitReview=async(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();if(!selectedProduct)return;try{const r=await api.post('/api/reviews',{productId:selectedProduct.id,...reviewForm,rating:Number(reviewForm.rating)});setReviewNotice(r.data.message||'Review submitted for approval.');setReviewForm({name:'',rating:'5',review:''});}catch{setReviewNotice('Could not submit your review. Please try again.');}};
  const subscribeNewsletter=async(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();setNewsletterMessage('');try{const r=await api.post('/api/newsletter',{email:newsletterEmail,consent:newsletterConsent});setNewsletterMessage(r.data.message||'You are subscribed.');setNewsletterEmail('');setNewsletterConsent(false);}catch{setNewsletterMessage('Subscription failed. Please check your email and try again.');}};
  const saveCampaign=async(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();setSavingCampaign(true);try{const media=await Promise.all(campaignMediaFiles.map(file=>new Promise<{name:string;type:string;data:string}>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({name:file.name,type:file.type,data:String(reader.result).split(',')[1]??''});reader.onerror=reject;reader.readAsDataURL(file);})));await api.post('/api/admin/campaigns',{...campaignForm,media:media.map(m=>({...m,fit:campaignMediaFit}))});setCampaignForm({name:'',channel:'Social media',destinationUrl:'',budget:'',startDate:'',endDate:'',status:'draft',notes:''});setCampaignMediaFiles([]);setCampaignMediaFit('contain');setNotice('Campaign saved with its media.');await loadCampaigns();}catch{setAuthError('Could not save campaign. Check the details, media formats and file sizes.');}finally{setSavingCampaign(false);}};
