@@ -1003,3 +1003,89 @@ button:active,.button:active,.forge-preview-trigger:active{transform:scale(.975)
 @media(hover:none){.product-suite-card:active,.forge-template-card:active,.offer-card:active,.public-campaign-card:active{transform:scale(.99);border-color:rgba(215,181,109,.42)}.button:active,.header-cta:active,.product-suite-action:active{transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.km-reveal,.km-reveal.km-visible,.hero-card,.product-suite-card,.forge-template-card,.offer-card,.public-campaign-card,.button{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.km-reveal{opacity:1!important;transform:none!important}}
+
+
+/* K-M unified brand system: one deep-charcoal and champagne-gold visual identity */
+:root{
+  --bg:#080b0a;--panel:#111714;--green:#d8d1bd;--lime:#d7b56d;
+  --muted:#a7aaa3;--line:rgba(215,181,109,.18);
+  --km-gold:#d7b56d;--km-ivory:#f2eee4;
+}
+body,.site-shell{background:#080b0a;color:#f2eee4}
+.site-shell{background:radial-gradient(ellipse at 82% 2%,rgba(215,181,109,.075),transparent 30%),#080b0a}
+.topbar,.footer{background:#090e0c;border-color:rgba(215,181,109,.18)}
+.nav-link:hover,.nav-link.active,.brand-mark,.eyebrow,.section-kicker,.product-price,
+.offer-tag,.disclosure svg,.steps-grid article>span,.advertise-points svg{color:var(--km-gold)}
+.button-primary,.filter-chip:hover,.filter-chip.selected{background:var(--km-gold);border-color:var(--km-gold);color:#15140f}
+.button-primary:hover{background:#e5c987}
+.hero-card,.offer-card,.product-suite-card,.contact-card,.public-campaign-card,
+.newsletter-section,.steps-grid article,.product-detail,.legal-modal{
+  background:linear-gradient(145deg,#151b17,#0d1210);
+  border-color:rgba(215,181,109,.2);color:#f2eee4
+}
+.trust-strip,.filter-chip,.button-outline,.button-quiet{background:rgba(255,255,255,.025);border-color:rgba(215,181,109,.17)}
+.offer-card h3,.section h2,.how-section h2,.advertise-copy h2,.form-heading h3,
+.steps-grid h3,.product-suite-card h3,.newsletter-section h2{color:#f2eee4}
+.offer-card>p,.section-heading>p,.advertise-copy>p,.steps-grid p,
+.hero-lead,.hero-note,.form-heading p{color:#b1b2aa}
+.discovery-tools input,.discovery-tools select,.contact-card input,.contact-card select,
+.contact-card textarea,.newsletter-section input,.newsletter-section textarea{
+  background:#0b100e;color:#f2eee4;border-color:rgba(215,181,109,.2)
+}
+.discovery-tools input:focus,.discovery-tools select:focus,.contact-card input:focus,
+.contact-card select:focus,.contact-card textarea:focus{border-color:var(--km-gold)}
+.how-section{background:#0b100e;border-color:rgba(215,181,109,.15)}
+.advertise-section{color:#f2eee4}
+.footer-main>p{color:var(--km-gold)}
+/* TemplateForge shares K-M gold instead of a separate orange palette */
+.forge-section{background:#080b0a!important;color:#f2eee4!important}
+.forge-section .forge-heading h2,.forge-section .forge-template-card h3,
+.forge-section .forge-card-copy h3{color:#f2eee4}
+.forge-section .forge-kicker,.forge-section .forge-heading h2 span,
+.forge-section .forge-card-bottom strong,.forge-section .forge-detail-audience strong{color:var(--km-gold)}
+.forge-template-card,.forge-marketplace-note{background:linear-gradient(145deg,#151b17,#0d1210)!important;border-color:rgba(215,181,109,.2)!important;color:#f2eee4}
+.forge-filter.active,.forge-card-bottom button,.forge-detail-buy button{background:var(--km-gold)!important;border-color:var(--km-gold)!important;color:#15140f!important}
+.forge-detail-modal{background:#111714!important;color:#f2eee4}
+.forge-detail-preview{background:#171d18!important}
+.forge-detail-copy h2,.forge-detail-copy h3,.forge-detail-buy>strong{color:#f2eee4!important}
+.forge-detail-copy>p,.forge-detail-copy ul,.forge-detail-audience span{color:#b9b9b0!important}
+.forge-detail-audience{background:#0b100e!important}
+.forge-detail-audience strong{color:var(--km-gold)!important}
+/* JobReady workspace follows the same site palette; printable resume paper stays white */
+.jobready-section{background:#080b0a!important;color:#f2eee4!important}
+.jobready-heading h2,.jobready-form-title h3,.jobready-form>h3,.jobready-subhead h4,
+.jobready-preview-toolbar strong{color:#f2eee4!important}
+.jobready-kicker,.jobready-heading h2 span,.jobready-clear,.jobready-remove,
+.jobready-notice{color:var(--km-gold)!important}
+.jobready-heading>p,.jobready-form-title p,.jobready-privacy{color:#b1b2aa!important}
+.jobready-form,.jobready-preview-column,.jobready-letter-preview{
+  background:#111714!important;border-color:rgba(215,181,109,.2)!important;color:#f2eee4
+}
+.jobready-mode button,.jobready-preview-toolbar button{background:#0b100e;border-color:rgba(215,181,109,.22);color:#ddd8ca}
+.jobready-mode button.active,.jobready-preview-toolbar button.selected,
+.jobready-export,.jobready-subhead button{background:var(--km-gold)!important;border-color:var(--km-gold)!important;color:#15140f!important}
+.jobready-fields label,.jobready-block-label,.jobready-subhead h4{color:#d8d3c8}
+.jobready-fields input,.jobready-fields textarea,.jobready-block-label textarea{
+  background:#0b100e!important;border-color:rgba(215,181,109,.2)!important;color:#f2eee4!important
+}
+.jobready-fields input:focus,.jobready-fields textarea:focus,.jobready-block-label textarea:focus{border-color:var(--km-gold)!important;box-shadow:0 0 0 3px rgba(215,181,109,.1)!important}
+.jobready-repeat,.jobready-ats{background:#0b100e!important;border-color:rgba(215,181,109,.18)!important}
+.jobready-ats h3{color:#f2eee4}
+.jobready-ats li{color:#b1b2aa}
+.jobready-resume-preview,.jobready-letter-preview{color:#303b37}
+.jobready-resume-preview{background:#fff!important}
+.jobready-letter-preview{background:#fff!important;color:#34443e!important}
+.jobready-letter-preview h2{color:#214b40!important}
+/* Desktop/landscape-first composition: use the available horizontal canvas */
+@media(min-width:1100px){
+ .hero{max-width:1600px;grid-template-columns:minmax(0,1.08fr) minmax(430px,.92fr);padding-left:clamp(64px,7vw,120px);padding-right:clamp(64px,7vw,120px)}
+ .section,.advertise-section,.footer-main,.footer-bottom{max-width:1500px}
+ .offer-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+ .forge-template-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+ .jobready-workspace{grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);gap:26px}
+ .jobready-cover-layout{grid-template-columns:minmax(0,1fr) minmax(400px,.9fr);gap:26px}
+}
+@media(min-width:761px) and (max-width:1099px){
+ .offer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .forge-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
