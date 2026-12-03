@@ -1420,3 +1420,57 @@ body { background: var(--km-navy); }
   .km-tilt-card,.km-tilt-card:hover{transform:none!important;will-change:auto}
   .km-tilt-card::before{display:none}
 }
+
+
+/* Ambient animated atmosphere and smoother section entrances */
+@media (prefers-reduced-motion:no-preference) {
+  .site-shell {
+    position:relative;
+    isolation:isolate;
+  }
+  .site-shell::after {
+    content:"";
+    position:absolute;
+    inset:0 0 auto;
+    height:100%;
+    min-height:100vh;
+    z-index:0;
+    pointer-events:none;
+    opacity:.38;
+    background:
+      radial-gradient(ellipse at 14% 18%,rgba(71,123,255,.22),transparent 30%),
+      radial-gradient(ellipse at 86% 34%,rgba(127,166,255,.16),transparent 28%),
+      radial-gradient(ellipse at 52% 78%,rgba(71,123,255,.13),transparent 34%);
+    background-size:160% 160%,180% 180%,150% 150%;
+    background-position:0% 0%,100% 20%,50% 100%;
+    animation:km-ambient-drift 28s ease-in-out infinite alternate;
+  }
+  .site-shell > * { position:relative; }
+  main > section.km-reveal {
+    transform-origin:50% 24%;
+    transition-duration:.9s;
+  }
+  main > section.km-reveal.km-visible {
+    animation:km-section-arrive .85s cubic-bezier(.2,.75,.25,1) both;
+  }
+  .topbar {
+    transition:background .35s ease,border-color .35s ease,backdrop-filter .35s ease;
+  }
+}
+@keyframes km-ambient-drift {
+  0% {background-position:0% 0%,100% 20%,50% 100%;filter:hue-rotate(0deg);}
+  50% {background-position:45% 35%,55% 55%,15% 65%;filter:hue-rotate(8deg);}
+  100% {background-position:100% 65%,0% 100%,85% 15%;filter:hue-rotate(15deg);}
+}
+@keyframes km-section-arrive {
+  0% {filter:brightness(.94);}
+  55% {filter:brightness(1.035);}
+  100% {filter:brightness(1);}
+}
+@media(max-width:760px) {
+  .site-shell::after {opacity:.24;background-size:220% 220%,220% 220%,220% 220%;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-shell::after {display:none!important;animation:none!important;}
+  main > section.km-reveal,main > section.km-reveal.km-visible {animation:none!important;transition:none!important;opacity:1!important;transform:none!important;}
+}
