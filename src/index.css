@@ -1141,3 +1141,36 @@ body,.site-shell{background:#080b0a;color:#f2eee4}
 @media(max-width:900px){.forge-template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.forge-preview{height:250px}.forge-screen-hero{height:138px;min-height:138px}}
 @media(max-width:620px){.forge-section{padding:64px 16px}.forge-template-grid{grid-template-columns:1fr;gap:17px}.forge-preview{height:260px}.forge-screen-hero{height:145px;min-height:145px}.forge-card-copy>p{min-height:0}.forge-detail-preview .forge-preview{height:260px}.forge-detail-preview .forge-screen{height:240px}.forge-detail-preview .forge-screen-hero{height:130px;min-height:130px}.forge-detail-preview .forge-hero-image{height:105px}.forge-detail-preview .forge-hero-copy strong{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.forge-template-card,.forge-preview-trigger{transition:none!important}}
+
+
+/* TemplateForge premium collection presentation */
+.forge-premium-modal{width:min(1260px,96vw)!important;max-height:min(92vh,980px)!important;overflow:auto!important;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr)!important;gap:30px!important;padding:34px!important;background:linear-gradient(145deg,#151b17,#090e0c)!important;border:1px solid rgba(215,181,109,.32)!important;box-shadow:0 40px 120px rgba(0,0,0,.62),0 0 70px rgba(215,181,109,.08)!important}
+.forge-premium-stage{min-width:0;align-self:center}
+.forge-premium-stage .forge-preview{height:440px;padding:15px 16px 0;border-radius:14px;background:#e9e7e0}
+.forge-premium-stage .forge-browser{height:24px}
+.forge-premium-stage .forge-screen{height:400px;padding:0 22px}
+.forge-premium-stage .forge-screen-nav{height:48px}
+.forge-premium-stage .forge-screen-nav b{font-size:12px}
+.forge-premium-stage .forge-screen-nav b small{font-size:7px}
+.forge-premium-stage .forge-nav-links{gap:17px}
+.forge-premium-stage .forge-nav-links span{font-size:7px}
+.forge-premium-stage .forge-screen-nav>i{font-size:7px;padding:7px 10px}
+.forge-premium-stage .forge-screen-hero{height:245px;min-height:245px;padding:22px;gap:18px}
+.forge-premium-stage .forge-hero-copy small{font-size:8px}
+.forge-premium-stage .forge-hero-copy strong{font-size:clamp(22px,2.5vw,36px);max-width:340px}
+.forge-premium-stage .forge-hero-copy p{font-size:10px;max-width:300px}
+.forge-premium-stage .forge-hero-copy em{font-size:8px;padding:9px 12px}
+.forge-premium-stage .forge-hero-image{height:195px;border-radius:7px}
+.forge-premium-stage .forge-screen-content{gap:13px;padding-top:16px}
+.forge-premium-stage .forge-screen-content span{height:70px;padding:12px}
+.forge-premium-stage .forge-screen-content span b{font-size:8px}
+.forge-preview-caption{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.forge-preview-caption span,.forge-premium-includes span{border:1px solid rgba(215,181,109,.2);border-radius:999px;padding:7px 10px;color:#d7b56d;font-size:9px;font-weight:800;letter-spacing:.8px}
+.forge-premium-modal .forge-detail-copy{padding:18px 8px 10px}
+.forge-premium-modal .forge-detail-copy h2{font-size:clamp(30px,3vw,42px);letter-spacing:-1.5px}
+.forge-premium-modal .forge-detail-copy>p{font-size:14px;line-height:1.8}
+.forge-premium-modal .forge-detail-copy h3{margin-top:26px}
+.forge-premium-includes{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.forge-premium-modal .forge-detail-note{display:block;margin-top:13px;line-height:1.65;color:#a7aaa3}
+@media(max-width:900px){.forge-premium-modal{grid-template-columns:1fr!important;gap:12px!important;padding:24px!important}.forge-premium-stage .forge-preview{height:360px}.forge-premium-stage .forge-screen{height:320px}.forge-premium-stage .forge-screen-hero{height:190px;min-height:190px}.forge-premium-stage .forge-hero-image{height:150px}}
+@media(max-width:560px){.forge-premium-modal{width:calc(100vw - 18px)!important;padding:15px!important;max-height:94vh!important}.forge-premium-stage .forge-preview{height:270px;padding:9px 9px 0}.forge-premium-stage .forge-screen{height:245px;padding:0 9px}.forge-premium-stage .forge-screen-nav{height:30px}.forge-premium-stage .forge-nav-links{display:none}.forge-premium-stage .forge-screen-hero{height:140px;min-height:140px;padding:10px;gap:7px}.forge-premium-stage .forge-hero-copy strong{font-size:17px}.forge-premium-stage .forge-hero-copy p{font-size:6px}.forge-premium-stage .forge-hero-copy em{font-size:5px;padding:5px}.forge-premium-stage .forge-hero-image{height:110px}.forge-premium-stage .forge-screen-content span{height:43px;padding:6px}.forge-premium-stage .forge-screen-content span b{font-size:5px}.forge-preview-caption span,.forge-premium-includes span{font-size:8px}.forge-premium-modal .forge-detail-copy{padding:12px 2px}}
