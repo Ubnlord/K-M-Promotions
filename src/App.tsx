@@ -3,13 +3,11 @@ import type { FormEvent, ReactNode } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, BadgeCheck, Check, CheckCircle2, ChevronDown,
-  CircleHelp, FileText, Globe2, Handshake, Layers3, Mail, Menu, MessageCircle, MoveUpRight,
-  Palette, Printer, Search, ShieldCheck, Sparkles, Star, X, Zap
+  ArrowRight, ArrowUpRight, Check, CheckCircle2, FileText, Globe2, Layers3, Mail, Menu,
+  MessageCircle, Printer, Search, ShieldCheck, Sparkles, Star, X
 } from 'lucide-react';
 import LegacyApp from './LegacyApp';
 
-const ORIGIN = 'https://km-promotions-hub.munachimsokenneth.workers.dev';
 const navItems = [
   { to: '/', label: 'Home' },
   { to: '/templates', label: 'TemplateForge' },
