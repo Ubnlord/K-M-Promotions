@@ -1997,3 +1997,9 @@ body { background:#0b1430;color:#edf2ff; }
   html { scroll-behavior:auto; }
   *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important; }
 }
+
+/* Route-based section focus: distinct audience journeys while preserving the shared React app. */
+#root:not(:empty) #seo-fallback{display:none}
+.site-shell.route-templates main>section:not(#templates),.site-shell.route-jobready main>section:not(#jobready),.site-shell.route-offers main>section:not(#offers),.site-shell.route-advertise main>section:not(#advertise){display:none!important}
+.site-shell.route-home main>section#templates,.site-shell.route-home main>section#jobready,.site-shell.route-home main>section#offers,.site-shell.route-home main>section#advertise{display:none!important}
+.site-shell.route-home main>section#home,.site-shell.route-home main>section#product-suite,.site-shell.route-home main>section#about,.site-shell.route-home main>section#how{display:block}
