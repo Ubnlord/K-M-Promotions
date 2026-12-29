@@ -248,7 +248,7 @@ async function handle(request:Request,env:Env):Promise<Response> {
  const validProductRoute=/^\/product\/[^/]+\/?$/.test(p);
  if(appRoutes.has(p)||validProductRoute){
   const assetUrl=new URL("/index.html",url);
-  return env.ASSETS.fetch(new Request(assetUrl,request));
+  return env.ASSETS.fetch(new Request(assetUrl,{headers:request.headers}));
  }
  return env.ASSETS.fetch(request);
 }
