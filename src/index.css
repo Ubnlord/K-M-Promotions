@@ -2000,6 +2000,16 @@ body { background:#0b1430;color:#edf2ff; }
 
 /* Route-based section focus: distinct audience journeys while preserving the shared React app. */
 #root:not(:empty) #seo-fallback{display:none}
-.site-shell.route-templates main>section:not(#templates),.site-shell.route-jobready main>section:not(#jobready),.site-shell.route-offers main>section:not(#offers),.site-shell.route-advertise main>section:not(#advertise){display:none!important}
+.site-shell.route-templates main>section:not(.route-seo-intro):not(#templates),.site-shell.route-jobready main>section:not(.route-seo-intro):not(#jobready),.site-shell.route-offers main>section:not(.route-seo-intro):not(#offers),.site-shell.route-advertise main>section:not(.route-seo-intro):not(#advertise){display:none!important}
+.route-seo-intro{max-width:1180px;margin:0 auto;padding:clamp(44px,7vw,88px) 28px 54px;}
+.route-seo-copy{max-width:850px;margin:0 auto 30px;text-align:center;}
+.route-seo-copy h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.045em;margin:14px 0 18px;color:var(--text-primary,#f4f7f2);}
+.route-seo-copy>p{max-width:760px;margin:0 auto;color:var(--text-secondary,#b8c4bb);font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.75;}
+.route-seo-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.route-seo-points article{padding:22px;border:1px solid rgba(160,190,160,.18);border-radius:18px;background:rgba(255,255,255,.025);}
+.route-seo-points h2{font-size:1.08rem;margin:0 0 10px;color:var(--text-primary,#f4f7f2);}
+.route-seo-points p{margin:0;color:var(--text-secondary,#b8c4bb);line-height:1.65;font-size:.94rem;}
+@media(max-width:760px){.route-seo-intro{padding:38px 18px 36px}.route-seo-points{grid-template-columns:1fr}.route-seo-points article{padding:18px}}
+
 .site-shell.route-home main>section#templates,.site-shell.route-home main>section#jobready,.site-shell.route-home main>section#offers,.site-shell.route-home main>section#advertise{display:none!important}
 .site-shell.route-home main>section#home,.site-shell.route-home main>section#product-suite,.site-shell.route-home main>section#about,.site-shell.route-home main>section#how{display:block}
