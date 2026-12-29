@@ -1,0 +1,25 @@
+name = "km-promotions-hub"
+main = "worker/index.ts"
+compatibility_date = "2026-11-18"
+workers_dev = true
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = true
+
+[vars]
+ADMIN_EMAIL = "munachimsokenneth@gmail.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "km-promotions-db"
+database_id = "163cc83e-5889-4246-8f60-9991fd741c25"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "km-promotions-media"
+
+[ai]
+binding = "AI"
