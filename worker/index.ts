@@ -244,6 +244,24 @@ async function handle(request:Request,env:Env):Promise<Response> {
   return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+"</urlset>",{headers:{"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=3600"}});
  }
  if(p.startsWith("/api/"))return fail("Not found.",404);
+ const appRoutes=new Set(["/","/templates","/jobready","/deals","/advertise","/admin","/admin/"]);
+ const validProductRoute=/^\/product\/[^/]+\/?$/.test(p);
+ if(appRoutes.has(p)||validProductRoute){
+  const assetUrl=new URL("/index.html",url);
+  return env.ASSETS.fetch(new Request(assetUrl,request));
+ }
  return env.ASSETS.fetch(request);
 }
-export default { async fetch(request:Request,env:Env) { try { return await handle(request,env); } catch(e) { console.error("K-M Worker error",e); return fail("The service is temporarily unavailable.",500); } } };
+const securityHeaders={
+ "Strict-Transport-Security":"max-age=31536000; includeSubDomains; preload",
+ "X-Content-Type-Options":"nosniff",
+ "Referrer-Policy":"strict-origin-when-cross-origin",
+ "X-Frame-Options":"DENY",
+ "Content-Security-Policy":"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https:"
+};
+function withSecurityHeaders(response:Response):Response{
+ const headers=new Headers(response.headers);
+ for(const [key,value] of Object.entries(securityHeaders))headers.set(key,value);
+ return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+}
+export default { async fetch(request:Request,env:Env) { try { return withSecurityHeaders(await handle(request,env)); } catch(e) { console.error("K-M Worker error",e); return withSecurityHeaders(fail("The service is temporarily unavailable.",500)); } } };
