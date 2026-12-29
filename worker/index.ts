@@ -70,19 +70,19 @@ const seoPages:Record<string,SeoPage>={
  "/advertise":{title:"Advertise & Partner with K-M Promotions | Brand Campaigns",description:"Partner with K-M Promotions to discuss sponsored placements, affiliate partnerships, product features and promotional campaigns for your business.",heading:"Promote your business with K-M Promotions",intro:"Introduce your brand to the K-M Promotions audience through a potential sponsored placement, affiliate partnership, product feature or tailored promotional campaign. Share your goals and the team can review your enquiry.",sections:[["Sponsored placements","Enquire about featuring a product, service or brand across relevant K-M Promotions website placements.","/advertise"],["Affiliate partnerships","Discuss suitable affiliate programmes, product information, tracking arrangements and partnership requirements.","/advertise"],["Promotional campaigns","Outline your audience, campaign objective, preferred channel, timing and destination page so the proposal can be assessed.","/advertise"],["Send a partnership enquiry","Use the enquiry form on this page to share your business details and campaign idea. Submissions are reviewed and are not an automatic approval or guarantee of placement.","/advertise"]]}
 };
 function escapeHtml(value:string){return value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
-async function routeSeoResponse(response:Response,path:string):Promise<Response>{
+async function routeSeoResponse(response:Response,path:string,origin:string):Promise<Response>{
  const page=seoPages[path];if(!page||!response.ok)return response;
- let html=await response.text();const canonical=new URL(path==="/" ? "/" : path,response.url).toString();
+ let html=await response.text();const canonical=new URL(path==="/" ? "/" : path,origin).toString();
  const fallback='<main id="seo-fallback"><header><h1>'+escapeHtml(page.heading)+'</h1><p>'+escapeHtml(page.intro)+'</p></header><nav aria-label="Main sections"><a href="/">Home</a> · <a href="/templates">TemplateForge</a> · <a href="/jobready">JobReady</a> · <a href="/deals">Deals and tools</a> · <a href="/advertise">Advertise</a></nav>'+page.sections.map(([heading,copy,href])=>'<section><h2>'+escapeHtml(heading)+'</h2><p>'+escapeHtml(copy)+'</p><a href="'+escapeHtml(href)+'">Learn more</a></section>').join("")+'</main>';
- html=html.replace(/<title>[^<]*<\\/title>/i,"<title>"+escapeHtml(page.title)+"</title>");
- html=html.replace(/<meta name="description" content="[^"]*"\\s*\\/?>/i,'<meta name="description" content="'+escapeHtml(page.description)+'" />');
- html=html.replace(/<link rel="canonical" href="[^"]*"\\s*\\/?>/i,'<link rel="canonical" href="'+escapeHtml(canonical)+'" />');
- html=html.replace(/<meta property="og:title" content="[^"]*"\\s*\\/?>/i,'<meta property="og:title" content="'+escapeHtml(page.title)+'" />');
- html=html.replace(/<meta property="og:description" content="[^"]*"\\s*\\/?>/i,'<meta property="og:description" content="'+escapeHtml(page.description)+'" />');
- html=html.replace(/<meta property="og:url" content="[^"]*"\\s*\\/?>/i,'<meta property="og:url" content="'+escapeHtml(canonical)+'" />');
- html=html.replace(/<meta name="twitter:title" content="[^"]*"\\s*\\/?>/i,'<meta name="twitter:title" content="'+escapeHtml(page.title)+'" />');
- html=html.replace(/<meta name="twitter:description" content="[^"]*"\\s*\\/?>/i,'<meta name="twitter:description" content="'+escapeHtml(page.description)+'" />');
- html=html.replace(/<main id="seo-fallback">[\\s\\S]*?<\\/main>/i,fallback);
+ html=html.replace(/<title>[^<]*<[/]title>/i,"<title>"+escapeHtml(page.title)+"</title>");
+ html=html.replace(/<meta name="description" content="[^"]*"\s*[/]?>/i,'<meta name="description" content="'+escapeHtml(page.description)+'" />');
+ html=html.replace(/<link rel="canonical" href="[^"]*"\s*[/]?>/i,'<link rel="canonical" href="'+escapeHtml(canonical)+'" />');
+ html=html.replace(/<meta property="og:title" content="[^"]*"\s*[/]?>/i,'<meta property="og:title" content="'+escapeHtml(page.title)+'" />');
+ html=html.replace(/<meta property="og:description" content="[^"]*"\s*[/]?>/i,'<meta property="og:description" content="'+escapeHtml(page.description)+'" />');
+ html=html.replace(/<meta property="og:url" content="[^"]*"\s*[/]?>/i,'<meta property="og:url" content="'+escapeHtml(canonical)+'" />');
+ html=html.replace(/<meta name="twitter:title" content="[^"]*"\s*[/]?>/i,'<meta name="twitter:title" content="'+escapeHtml(page.title)+'" />');
+ html=html.replace(/<meta name="twitter:description" content="[^"]*"\s*[/]?>/i,'<meta name="twitter:description" content="'+escapeHtml(page.description)+'" />');
+ html=html.replace(/<main id="seo-fallback">[\s\S]*?<[/]main>/i,fallback);
  const headers=new Headers(response.headers);headers.set("content-type","text/html; charset=utf-8");headers.set("cache-control","public, max-age=300");
  return new Response(html,{status:response.status,statusText:response.statusText,headers});
 }
@@ -277,7 +277,7 @@ async function handle(request:Request,env:Env):Promise<Response> {
   const assetUrl=new URL("/index.html",url);
   const response=await env.ASSETS.fetch(new Request(assetUrl,{headers:request.headers}));
   if(p==="/admin"||p==="/admin/")return response;
-  return routeSeoResponse(response,p);
+  return routeSeoResponse(response,p,url.origin);
  }
  return env.ASSETS.fetch(request);
 }
