@@ -271,6 +271,8 @@ async function handle(request:Request,env:Env):Promise<Response> {
   return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+"</urlset>",{headers:{"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=3600"}});
  }
  if(p.startsWith("/api/"))return fail("Not found.",404);
+ // Static files must always pass through to the asset layer; never rewrite them to the SPA shell.
+ if(p.startsWith("/assets/")||/\\.(?:txt|xml|ico|svg|png|jpe?g|webp|gif|js|css|map|woff2?)$/i.test(p))return env.ASSETS.fetch(request);
  const appRoutes=new Set(["/","/templates","/jobready","/deals","/advertise","/admin","/admin/"]);
  const validProductRoute=/^\/product\/[^/]+\/?$/.test(p);
  if(appRoutes.has(p)||validProductRoute){
