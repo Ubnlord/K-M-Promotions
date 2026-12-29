@@ -275,7 +275,8 @@ async function handle(request:Request,env:Env):Promise<Response> {
  if(p.startsWith("/assets/")||/\.(?:txt|xml|ico|svg|png|jpe?g|webp|gif|js|css|map|woff2?)$/i.test(p))return env.ASSETS.fetch(request);
  const appRoutes=new Set(["/","/templates","/jobready","/deals","/advertise","/admin","/admin/"]);
  const validProductRoute=/^\/product\/[^/]+\/?$/.test(p);
- if(appRoutes.has(p)||validProductRoute){
+ const validAdminRoute=p==="/admin"||p.startsWith("/admin/");
+ if(appRoutes.has(p)||validProductRoute||validAdminRoute){
   const assetUrl=new URL("/index.html",url);
   const response=await env.ASSETS.fetch(new Request(assetUrl,{headers:request.headers}));
   if(p==="/admin"||p==="/admin/")return response;
