@@ -60,7 +60,7 @@ async function api<T>(path:string, init:RequestInit = {}):Promise<T> {
   return payload as T;
 }
 function setMeta(name:string, value:string, property=false) {
-  const selector = property ? \`meta[property="\${name}"]\` : \`meta[name="\${name}"]\`;
+  const selector = property ? 'meta[property="' + name + '"]' : 'meta[name="' + name + '"]';
   let tag = document.head.querySelector<HTMLMetaElement>(selector);
   if (!tag) { tag = document.createElement('meta'); if (property) tag.setAttribute('property',name); else tag.name=name; document.head.appendChild(tag); }
   tag.content=value;
