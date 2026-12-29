@@ -34,7 +34,7 @@ ico.writeInt32LE(2835, dib + 24);
 ico.writeInt32LE(2835, dib + 28);
 ico.writeUInt32LE(0, dib + 32);
 ico.writeUInt32LE(0, dib + 36);
-const navy = [30, 20, 11, 255]; // BGRA
+const navy = [48, 20, 11, 255]; // BGRA
 const blue = [255, 123, 71, 255];
 const light = [255, 184, 155, 255];
 const k = ['10001','10010','10100','11000','10100','10010','10001'];
