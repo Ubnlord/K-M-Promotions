@@ -238,7 +238,7 @@ async function handle(request:Request,env:Env):Promise<Response> {
  }
  if(p==="/sitemap.xml"&&method==="GET"){
   const rows=await all(env.DB,"SELECT id,updated_at FROM products WHERE published=1 ORDER BY updated_at DESC LIMIT 5000");
-  const entries=[url.origin+"/",...rows.map((r:any)=>url.origin+"/product/"+encodeURIComponent(r.id))];
+  const entries=[url.origin+"/",url.origin+"/templates",url.origin+"/jobready",url.origin+"/deals",url.origin+"/advertise",...rows.map((r:any)=>url.origin+"/product/"+encodeURIComponent(r.id))];
   const escapeXml=(v:string)=>v.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
   const urls=entries.map((loc:string,i:number)=>"<url><loc>"+escapeXml(loc)+"</loc>"+(i>0&&rows[i-1]?.updated_at?"<lastmod>"+new Date(rows[i-1].updated_at).toISOString().slice(0,10)+"</lastmod>":"")+"</url>").join("");
   return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+"</urlset>",{headers:{"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=3600"}});
