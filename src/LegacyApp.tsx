@@ -3,7 +3,6 @@ import { auth, api } from '@appdeploy/client';
 import type { AuthUser } from '@appdeploy/client';
 import { ArrowRight, BadgePercent, BarChart3, CheckCircle2, ExternalLink, Globe2, Handshake, Mail, Megaphone, Menu, MessageCircle, Package, ShieldCheck, ShoppingBag, Sparkles, Tag, Image as ImageIcon, Trash2, Edit3, X, Eye, EyeOff, CircleDollarSign, RefreshCw, LogOut } from 'lucide-react';
 import './admin.css';
-import './legacy.css';
 import AdminAnalytics from './AdminAnalytics';
 import AdminFinance from './AdminFinance';
 
